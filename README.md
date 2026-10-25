@@ -95,7 +95,7 @@ No accounts, no API keys, no tracking. CORS-enabled for browser use.
 | `GET /:domain/trace` | Authority chain walk — root → TLD → authoritative NS → answer |
 | `GET /:domain/propagation` | Global propagation across 17 resolvers (always live, never cached) |
 | `GET /:domain/health` | Zone health report with letter grade (A–F) |
-| `GET /:domain/email` | Email DNS audit — MX, SPF, DKIM, DMARC, MTA-STS, BIMI, DANE/TLSA |
+| `GET /:domain/email` | Email DNS audit — MX, SPF, DKIM, DMARC, MTA-STS, BIMI |
 | `GET /:domain/security` | Security analysis — dangling records, DNSSEC, wildcard, CDN/WAF, CAA |
 | `GET /:ip` | Reverse DNS (PTR) for IPv4 and IPv6 |
 | `POST /batch` | Batch lookup — up to 20 domains in one request |

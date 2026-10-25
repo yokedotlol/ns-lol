@@ -17,7 +17,7 @@ Fast, API-first DNS toolkit at [ns.lol](https://ns.lol). Users enter a domain �
 ### How It Works
 
 1. **CF Worker** receives all requests. Content negotiation routes to JSON (curl/API), dig-style plain text (`Accept: text/plain`), or SPA (browsers).
-2. **DoH queries** (RFC 8484 wireformat) handle single lookups, full reports, health, email, and security checks via 13 DoH resolvers from Cloudflare Workers. All go through `queryDoH()` → `buildDNSQuery()` → `parseDNSResponse()`.
+2. **DoH queries** (RFC 8484 wireformat) handle single lookups, full reports, health, email, and security checks from Cloudflare Workers. Standard lookups use Cloudflare DoH; the 13-resolver DoH set is used for resolver checks and as the propagation fallback. All go through `queryDoH()` → `buildDNSQuery()` → `parseDNSResponse()`.
 3. **Fly probes** handle propagation checks via 17 public DNS resolvers (10 NA + 7 EU) queried over raw UDP. The Worker calls both probes in parallel (SJC + AMS) via `fly-prefer-region` — SJC queries 10 NA resolvers, AMS queries 7 EU resolvers = 17 total UDP results; falls back to DoH if probes unreachable. The probes send raw UDP packets via `dgram` to geographically distributed public DNS resolvers — geographic diversity comes from the resolvers, not from where the probes run.
 4. **SPA** is a single function `renderSPA()` that returns complete HTML with embedded JSON data. No build step, no framework, no external JS dependencies. Blue/cyan terminal aesthetic, Inter + JetBrains Mono fonts, dark-mode-first.
 
@@ -30,7 +30,7 @@ Fast, API-first DNS toolkit at [ns.lol](https://ns.lol). Users enter a domain �
 
 | Endpoint | Function | Source |
 |----------|----------|--------|
-| `GET /:domain` | Full DNS report (A, AAAA, CNAME, MX, TXT, NS, SOA, SRV, CAA, HTTPS, DS) | `fullReport()` |
+| `GET /:domain` | Full DNS report (A, AAAA, CNAME, MX, TXT, NS, SOA, SRV, CAA, HTTPS, SVCB, DS, DNSKEY) | `fullReport()` |
 | `GET /:domain/:type` | Single record type lookup | `singleLookup()` |
 | `GET /:domain/:number` | Custom numeric QTYPE (1-65535) | `numericLookup()` |
 | `GET /:domain/any` | Simulated ANY query (RFC 8482 workaround) | `anyQuery()` |
@@ -79,7 +79,7 @@ ns.lol targets $5/mo total (CF Workers Paid plan). The Fly probe runs on free ti
 - **No external JS dependencies in the SPA.** Everything is inline in `spa.ts`.
 - **No `--no-verify` on commits.** Pre-commit hooks exist for a reason.
 - **Secrets never in code or wrangler.toml.** `PROBE_KEY` is set via `wrangler secret put`.
-- **Probe auth is required.** All probe endpoints (except `/health`) require `?key=<AUTH_SECRET>`.
+- **Probe auth is required.** All probe endpoints (except `/health`) require an `Authorization: Bearer <PROBE_KEY>` header.
 
 ## Module Boundaries
 

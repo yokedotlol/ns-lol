@@ -63,7 +63,7 @@
 
 ## Resolver Lists
 
-- [ ] **Probe and DoH resolver lists should stay in sync.** `RESOLVERS` in `probe/server.js` and `DOH_RESOLVERS` in `src/dns.ts` represent the same set of public resolvers (with protocol-appropriate endpoints).
+- [ ] **Probe and DoH resolver lists are intentionally different sets.** `RESOLVERS` in `probe/server.js` has 17 UDP resolvers for propagation; `DOH_RESOLVERS` in `src/dns.ts` has 13 DoH resolvers for resolver checks and the propagation fallback. They overlap but are not the same set, and neither should be "synced" to the other.
   - _Verify:_ Compare resolver names/locations between the two files. Same resolvers, different access methods (UDP IP vs DoH URL).
 
 ## Build & Deploy

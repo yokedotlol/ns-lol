@@ -1188,7 +1188,7 @@ function padRight(s: string, len: number): string {
 function apiDocs(): any {
   return {
     name: 'ns.lol',
-    version: '0.3.0',
+    version: '1.0.0',
     description: 'Fast, API-first DNS toolkit. No accounts, no tracking, no API keys.',
     base_url: 'https://ns.lol',
     endpoints: {
@@ -1261,7 +1261,7 @@ function apiDocs(): any {
         },
       },
       'GET /:domain/email': {
-        description: 'Email DNS audit — MX, SPF, DKIM (common selectors), DMARC, MTA-STS, BIMI, DANE/TLSA. Returns a letter grade.',
+        description: 'Email DNS audit — MX, SPF, DKIM (common selectors), DMARC, MTA-STS, BIMI. Returns a letter grade.',
         example: 'curl -s https://ns.lol/example.com/email | jq',
         response: {
           email: '{ grade, signals_checked, pass, warn, fail, info }',
@@ -1686,7 +1686,7 @@ curl -s https://ns.lol/2606:4700:4700::1111 | jq</code></pre>
 
 <div class="endpoint">
 <div class="endpoint-header"><span class="method">GET</span><span class="endpoint-path">/:domain/email</span></div>
-<div class="endpoint-desc">Email DNS audit — MX, SPF, DKIM (common selectors), DMARC, MTA-STS, BIMI, DANE/TLSA. Returns a letter grade. Includes deep SPF analysis inline.</div>
+<div class="endpoint-desc">Email DNS audit — MX, SPF, DKIM (common selectors), DMARC, MTA-STS, BIMI. Returns a letter grade. Deep SPF analysis lives at <code>/{domain}/spf</code>.</div>
 <pre><code>curl -s https://ns.lol/example.com/email | jq</code></pre>
 </div>
 
@@ -1741,7 +1741,7 @@ curl -s https://ns.lol/2606:4700:4700::1111 | jq</code></pre>
 
 <div class="section" id="rate-limits">
 <h2>Rate Limiting</h2>
-<p><strong>120 requests per hour per IP</strong>, enforced via Cloudflare Durable Objects with a rolling window. DNS lookups are lightweight, so ns.lol allows more requests than <a href="https://certs.lol">certs.lol</a> (60/hr) where each scan involves a TLS probe.</p>
+<p><strong>120 requests per hour per IP</strong>, enforced via Cloudflare Durable Objects with a token bucket that refills over time. DNS lookups are lightweight, so ns.lol allows more requests than <a href="https://certs.lol">certs.lol</a> (60/hr) where each scan involves a TLS probe.</p>
 <p>Rate limits exist for abuse prevention — they keep hosting costs near zero so ns.lol can stay free. Cached results do not count toward the limit.</p>
 <p>Lookup responses include rate limit headers:</p>
 <table class="param-table">

@@ -2,33 +2,35 @@
 
 > Volatile snapshot of the project. Updated after significant sessions.
 
-**Last updated:** 2026-06-16
+**Last updated:** 2026-10-25
 
 ## Codebase
 
 | Metric | Value |
 |--------|-------|
-| Total lines | ~8,559 (source + tests + probe) |
-| Source files | 11 TypeScript (`src/`) + 1 Node.js (`probe/server.js`) |
-| Test files | 7 (144 tests, all passing) |
+| Total lines | ~10,146 (source + tests + probe) |
+| Source files | 13 TypeScript (`src/`) + 1 Node.js (`probe/server.js`) |
+| Test files | 8 (152 tests, all passing) |
 | TODOs/FIXMEs | 0 |
 
 ## Source Files
 
 | File | Lines | Purpose |
 |------|-------|---------|
-| `src/handler.ts` | 1,890 | Request routing, all endpoint functions |
-| `src/spa.ts` | 1,218 | Full SPA renderer (HTML/CSS/JS + world map SVG) |
-| `src/health.ts` | 594 | Zone health checks (DNSSEC, NS, SOA, delegation) |
+| `src/handler.ts` | 2,086 | Request routing, all endpoint functions |
+| `src/spa.ts` | 1,314 | Full SPA renderer (HTML/CSS/JS + world map SVG) |
+| `src/worker.ts` | 610 | Worker entry point, content negotiation, CORS, rate limit wiring |
+| `src/health.ts` | 600 | Zone health checks (DNSSEC, NS, SOA, delegation) |
+| `src/dns-wire.ts` | 576 | RFC 1035 DNS wireformat encoder/decoder |
 | `src/security.ts` | 574 | DNS security checks (dangling CNAME/NS, CDN, NXDOMAIN hijacking) |
-| `src/worker.ts` | 418 | Worker entry point, content negotiation, CORS, rate limit wiring |
-| `src/email.ts` | 376 | Email DNS audit (MX, SPF, DKIM, DMARC, MTA-STS, BIMI) |
-| `src/dns-wire.ts` | 294 | RFC 1035 DNS wireformat encoder/decoder |
-| `src/usage.ts` | 284 | Usage dashboard handler |
-| `src/dns.ts` | 175 | DoH resolution, resolver list, record type maps |
-| `src/status.ts` | ~40 | Public status page |
-| `src/rate-limiter.ts` | 56 | Durable Object rate limiter (120/hr token bucket) |
-| `probe/server.js` | 444 | Fly probe: raw UDP DNS queries to 17 resolvers |
+| `src/spf.ts` | 511 | Deep SPF analysis (recursive include tree, lookup budget) |
+| `src/email.ts` | 392 | Email DNS audit (MX, SPF, DKIM, DMARC, MTA-STS, BIMI) |
+| `src/usage.ts` | 301 | Usage dashboard handler |
+| `src/status.ts` | 197 | Public status page |
+| `src/dns.ts` | 190 | DoH resolution, resolver list, record type maps |
+| `src/rate-limiter.ts` | 60 | Durable Object rate limiter (120/hr token bucket) |
+| `src/og-image.ts` | 11 | OG image route helper |
+| `probe/server.js` | 544 | Fly probe: raw UDP DNS queries to 17 resolvers |
 
 ## Test Files
 
@@ -41,6 +43,7 @@
 | `email.test.ts` | 14 | Email DNS audit |
 | `dns.test.ts` | 13 | DoH resolution |
 | `rate-limiter.test.ts` | 11 | Rate limiting |
+| `spf.test.ts` | 8 | SPF analysis |
 
 ## Resolvers
 
@@ -68,11 +71,11 @@ Google, Cloudflare, OpenDNS, Control D, CleanBrowsing, CIRA Shield, Level3, Neus
 ## Deployment Status
 
 - ✅ CF Worker deployed and serving traffic
-- ✅ Fly probe deployed (single SJC machine, auto-stop)
+- ✅ Fly probes deployed (SJC + AMS, called in parallel, auto-stop)
 - ✅ CI/CD fully configured (both workflows passing)
 - ✅ Propagation working via UDP probe (source: `udp`)
 - ✅ Design aligned with .lol family (canonical tokens, standardized footer, word-based toggle)
-- ✅ 7 test files, 152 tests passing
+- ✅ 8 test files, 152 tests passing
 - ✅ CLI v0.2.0 released via GoReleaser + Homebrew
 - ⚠️ ~80% propagation rate (3/17 resolvers may time out — varies by resolver)
 
