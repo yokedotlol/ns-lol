@@ -1758,7 +1758,7 @@ curl -s https://ns.lol/2606:4700:4700::1111 | jq</code></pre>
 
 <div class="section" id="caching">
 <h2 id="privacy">Privacy</h2>
-<p>No accounts, no tracking. Lookup results are cached in Cloudflare KV keyed by the submitted domain (1-6 hours depending on endpoint; propagation is never cached). Usage is recorded only as aggregate counters (lookup totals, endpoint totals, cache hits/misses, errors, rate-limit events), never with requested domains or IP addresses, and rate limiting keys on a hashed IP. Lookups go to public DoH resolvers and the Fly.io UDP probe network. Full policy: <a href="/privacy">Privacy</a>.</p>
+<p>No accounts, no tracking. Lookup results are cached in Cloudflare KV keyed by the submitted domain (1-6 hours depending on endpoint; propagation is never cached). Usage is recorded only as aggregate counters (lookup totals, endpoint totals, cache hits/misses, errors, rate-limit events), never with requested domains or IP addresses, and rate limiting keys on a hashed IP. Lookups go to public DoH resolvers and the Fly.io UDP probe network, Team Cymru provides ASN enrichment, and yoke.lol provides email/security enrichment via a service binding (only the queried domain is sent). Full policy: <a href="/privacy">Privacy</a>.</p>
 <h2>Caching</h2>
 <table class="param-table">
 <tr><th>Endpoint</th><th>Cache TTL</th></tr>
@@ -1927,7 +1927,7 @@ td:first-child{color:#e2e8f0;white-space:nowrap}
 <h1>ns CLI</h1>
 <p>DNS toolkit for your terminal. Propagation, health, email security, DNSSEC — one command.</p>
 <p><span class="badge">MIT</span><span class="badge">Go</span><span class="badge">17 resolvers</span></p>
-<p style="margin-top:0.75rem;padding:8px 12px;background:#111827;border-left:3px solid #22d3ee;border-radius:4px;font-size:12px;color:#94a3b8">🌐 <strong style="color:#22d3ee">Privacy:</strong> This CLI uses the ns.lol API for distributed DNS checks across 17 global resolvers — that's the point (you're checking what the internet sees, not what your local resolver says). No accounts, no tracking. <a href="https://github.com/yokedotlol/ns-lol" style="color:#22d3ee">You can always self-host if you need privacy.</a></p>
+<p style="margin-top:0.75rem;padding:8px 12px;background:#111827;border-left:3px solid #22d3ee;border-radius:4px;font-size:12px;color:#94a3b8">🌐 <strong style="color:#22d3ee">Privacy:</strong> This CLI uses the ns.lol API for distributed DNS checks across 17 global resolvers — that's the point (you're checking what the internet sees, not what your local resolver says). Email/security enrichment may come from yoke.lol via a service binding (domain only). No accounts, no tracking. <a href="https://github.com/yokedotlol/ns-lol" style="color:#22d3ee">You can always self-host if you need privacy.</a></p>
 
 <h2>Install</h2>
 <pre><code># Homebrew
